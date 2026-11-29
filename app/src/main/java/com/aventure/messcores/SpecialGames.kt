@@ -309,6 +309,16 @@ internal fun specialGames(context: Context): List<GameRules> = listOf(
         allowNegativeScores = false,
         scoreMode = ScoreMode.COUNTER
     ),
+    // Petits chevaux : écran à part (voir PetitsChevauxScreen), de 2 à 4 joueurs sur un téléphone ou chacun sur le sien ; le mode de score n'est pas utilisé.
+    GameRules(
+        id = PETITS_CHEVAUX_ID,
+        name = context.getString(R.string.game_petits_chevaux),
+        minPlayers = 2,
+        maxPlayers = 4,
+        lowestWins = false,
+        allowNegativeScores = false,
+        scoreMode = ScoreMode.COUNTER
+    ),
     // Jeu des allumettes : écran à part (voir NimScreen), à deux joueurs sur un téléphone ; le mode de score n'est pas utilisé.
     GameRules(
         id = NIM_ID,

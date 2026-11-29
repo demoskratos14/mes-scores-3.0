@@ -131,6 +131,9 @@ class SyncViewModel(application: Application) : AndroidViewModel(application) {
     /** Puissance 4 chacun sur son téléphone, sur la même connexion. */
     internal val connect4 = Connect4Online(session)
 
+    /** Petits chevaux chacun sur son téléphone, sur la même connexion. */
+    internal val petitsChevaux = PetitsChevauxOnline(session)
+
     /** Gomoku chacun sur son téléphone, sur la même connexion. */
     internal val gomoku = DuoOnline(session, SyncKind.GOMOKU, { GomokuMatch() }, { GomokuMatch.decode(it) })
 

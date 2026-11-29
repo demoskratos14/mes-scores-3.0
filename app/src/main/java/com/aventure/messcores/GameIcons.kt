@@ -48,7 +48,7 @@ private const val GRID_COLUMNS = 3
 
 /** Jeux jouables qui ont une icône dessinée ci-dessous (un jeu sans icône reçoit une icône générique). */
 internal val GAME_ICON_IDS = setOf(
-    MASTERMIND_ID, MORPION_ID, CONNECT4_ID, BATTLESHIP_ID, NIM_ID, PFC_ID, REFLEX_ID, EMOJI_ID, CIRCLES_ID, SIMON_ID, RHYTHM_ID, TETRIS_ID, BREAKOUT_ID, ASTEROIDS_ID, INVADERS_ID, FISHCHASE_ID, SHMUP_ID, XONIX_ID, TOWER_DEFENSE_ID, SNAKE_ID, BUBBLE_ID, MARBLE_ID, MINESWEEPER_ID, MAHJONG_ID, SUDOKU_ID, PANCAKE_ID, DRIVE_ID, DRINK_ID, FISH_ID, ACCOUNTING_ID, CASHIER_ID, FRESH_ID, SHELF_ID, BUTCHER_ID, BAKERY_ID, RUNNER_ID,
+    MASTERMIND_ID, MORPION_ID, CONNECT4_ID, PETITS_CHEVAUX_ID, BATTLESHIP_ID, NIM_ID, PFC_ID, REFLEX_ID, EMOJI_ID, CIRCLES_ID, SIMON_ID, RHYTHM_ID, TETRIS_ID, BREAKOUT_ID, ASTEROIDS_ID, INVADERS_ID, FISHCHASE_ID, SHMUP_ID, XONIX_ID, TOWER_DEFENSE_ID, SNAKE_ID, BUBBLE_ID, MARBLE_ID, MINESWEEPER_ID, MAHJONG_ID, SUDOKU_ID, PANCAKE_ID, DRIVE_ID, DRINK_ID, FISH_ID, ACCOUNTING_ID, CASHIER_ID, FRESH_ID, SHELF_ID, BUTCHER_ID, BAKERY_ID, RUNNER_ID,
     GOMOKU_ID, DOTS_ID, DRAUGHTS_ID, OTHELLO_ID, HANGMAN_ID, CHESS_ID, UNO_ID, FLIP7_ID, SKYJO_ACTION_ID, DOMINOS_ID, TRIO_ID, WEREWOLF_ID
 )
 
@@ -122,6 +122,7 @@ internal fun GameIcon(gameId: String, modifier: Modifier = Modifier, size: Dp = 
             MASTERMIND_ID -> drawMastermind()
             MORPION_ID -> drawTicTacToe()
             CONNECT4_ID -> drawConnect4()
+            PETITS_CHEVAUX_ID -> drawPetitsChevaux()
             BATTLESHIP_ID -> drawBattleship()
             NIM_ID -> drawNim()
             PFC_ID -> drawRockPaperScissors()
@@ -222,6 +223,28 @@ private fun DrawScope.drawConnect4() {
             drawCircle(color, radius = cell * 0.4f, center = Offset(margin + cell * (c + 0.5f), margin + cell * (r + 0.5f)))
         }
     }
+}
+
+private fun DrawScope.drawPetitsChevaux() {
+    paper(Color(0xFFCDA573))
+    val s = size.minDimension
+    val margin = s * 0.1f
+    val corner = s * 0.3f
+    val radius = CornerRadius(s * 0.04f)
+    // Les quatre écuries (jaune en haut à gauche, puis dans le sens des aiguilles d'une montre : vert, bleu, rouge).
+    drawRoundRect(Color(0xFFFFEB78), Offset(margin, margin), Size(corner, corner), radius)
+    drawRoundRect(Color(0xFF96EBA0), Offset(s - margin - corner, margin), Size(corner, corner), radius)
+    drawRoundRect(Color(0xFF96B4FF), Offset(s - margin - corner, s - margin - corner), Size(corner, corner), radius)
+    drawRoundRect(Color(0xFFFF8C8C), Offset(margin, s - margin - corner), Size(corner, corner), radius)
+    // Le chemin : une croix de ronds blancs, avec le centre où arrivent les pions.
+    val dot = s * 0.045f
+    val step = s * 0.1f
+    for (i in -4..4) {
+        if (i == 0) continue
+        drawCircle(Color.White, radius = dot, center = Offset(s / 2 + i * step, s / 2))
+        drawCircle(Color.White, radius = dot, center = Offset(s / 2, s / 2 + i * step))
+    }
+    drawCircle(Color(0xFFBE2828), radius = dot * 1.4f, center = Offset(s / 2, s / 2))
 }
 
 private fun DrawScope.drawBattleship() {

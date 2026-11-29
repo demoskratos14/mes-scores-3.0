@@ -67,6 +67,9 @@ internal sealed interface SyncMessage {
     /** Un message du Puissance 4 chacun sur son téléphone (voir [Connect4Online]). */
     data class C4(val c4: C4Message) : SyncMessage
 
+    /** Un message des petits chevaux chacun sur son téléphone (voir [PetitsChevauxOnline]). */
+    data class Pc(val pc: PetitsChevauxMessage) : SyncMessage
+
     /** Un message du jeu des allumettes chacun sur son téléphone (voir [NimOnline]). */
     data class Nim(val nim: NimMessage) : SyncMessage
 
@@ -261,6 +264,7 @@ internal object SyncCodec {
             is SyncMessage.Bs -> json.put("t", "bs").put("bs", message.bs.toJson())
             is SyncMessage.Ttt -> json.put("t", "ttt").put("ttt", message.ttt.toJson())
             is SyncMessage.C4 -> json.put("t", "c4").put("c4", message.c4.toJson())
+            is SyncMessage.Pc -> json.put("t", "pc").put("pc", message.pc.toJson())
             is SyncMessage.Nim -> json.put("t", "nim").put("nim", message.nim.toJson())
             is SyncMessage.Reflex -> json.put("t", "rfx").put("rfx", message.reflex.toJson())
             is SyncMessage.Emoji -> json.put("t", "emo").put("emo", message.emoji.toJson())
@@ -321,6 +325,7 @@ internal object SyncCodec {
                 "bs" -> bsMessageFromJson(json.getJSONObject("bs"))?.let { SyncMessage.Bs(it) }
                 "ttt" -> tttMessageFromJson(json.getJSONObject("ttt"))?.let { SyncMessage.Ttt(it) }
                 "c4" -> c4MessageFromJson(json.getJSONObject("c4"))?.let { SyncMessage.C4(it) }
+                "pc" -> petitsChevauxMessageFromJson(json.getJSONObject("pc"))?.let { SyncMessage.Pc(it) }
                 "nim" -> nimMessageFromJson(json.getJSONObject("nim"))?.let { SyncMessage.Nim(it) }
                 "rfx" -> reflexMessageFromJson(json.getJSONObject("rfx"))?.let { SyncMessage.Reflex(it) }
                 "emo" -> emojiMessageFromJson(json.getJSONObject("emo"))?.let { SyncMessage.Emoji(it) }

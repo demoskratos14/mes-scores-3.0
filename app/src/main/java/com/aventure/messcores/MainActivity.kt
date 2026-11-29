@@ -122,6 +122,7 @@ internal val OWN_SCREEN_ROUTES: Map<String, String> = mapOf(
     GOMOKU_ID to "gomoku",
     DOTS_ID to "dots",
     CONNECT4_ID to "connect4",
+    PETITS_CHEVAUX_ID to "petitschevaux",
     PFC_ID to "pfc",
     NIM_ID to "nim",
     REFLEX_ID to "reflex",
@@ -162,7 +163,7 @@ internal val OWN_SCREEN_ROUTES: Map<String, String> = mapOf(
 
 /** Écrans de jeux jouables (et l'accueil de l'appli pour télé) sur lesquels le badge chronomètre / minuteur est masqué. */
 private val PLAYABLE_ROUTES_WITHOUT_TIMER = setOf(
-    "tvHome", "battleship", "morpion", "connect4", "nim", "reflex", "emoji", "werewolf", "circles", "simon", "rhythm", "tetris", "breakout", "shmup", "xonix", "towerdefense", "snake", "bubble", "marble", "minesweeper", "mahjong", "sudoku", "pancake", "drive", "drink", "fish", "accounting", "cashier", "fresh", "shelf", "butcher", "bakery", "runner", "asteroids", "invaders", "fishchase",
+    "tvHome", "battleship", "morpion", "connect4", "petitschevaux", "nim", "reflex", "emoji", "werewolf", "circles", "simon", "rhythm", "tetris", "breakout", "shmup", "xonix", "towerdefense", "snake", "bubble", "marble", "minesweeper", "mahjong", "sudoku", "pancake", "drive", "drink", "fish", "accounting", "cashier", "fresh", "shelf", "butcher", "bakery", "runner", "asteroids", "invaders", "fishchase",
     "pfc", "gomoku", "dots", "hangman", "chess", "draughts", "othello", "mastermind"
 )
 
@@ -190,6 +191,7 @@ fun ScoreApp(
     val mastermindOnline = syncViewModel.mastermind
     val ticTacToeOnline = syncViewModel.ticTacToe
     val connect4Online = syncViewModel.connect4
+    val petitsChevauxOnline = syncViewModel.petitsChevaux
     val battleshipOnline = syncViewModel.battleship
     val nimOnline = syncViewModel.nim
     val reflexOnline = syncViewModel.reflex
@@ -588,6 +590,13 @@ fun ScoreApp(
                 Connect4Screen(
                     players = pendingPlayerNames,
                     online = connect4Online,
+                    onExit = { leaveToSetup() }
+                )
+            }
+            composable("petitschevaux") {
+                PetitsChevauxScreen(
+                    players = pendingPlayerNames,
+                    online = petitsChevauxOnline,
                     onExit = { leaveToSetup() }
                 )
             }
@@ -1054,6 +1063,7 @@ fun ScoreApp(
                 "hangman" -> hostInRoom(SyncKind.HANGMAN) { hangmanOnline.openLobby(name, hangmanViewModel.settings) }
                 "morpion" -> hostInRoom(SyncKind.MORPION) { ticTacToeOnline.openLobby(name) }
                 "connect4" -> hostInRoom(SyncKind.CONNECT4) { connect4Online.openLobby(name) }
+                "petitschevaux" -> hostInRoom(SyncKind.PETITS_CHEVAUX) { petitsChevauxOnline.openLobby(name) }
                 "nim" -> hostInRoom(SyncKind.NIM) { nimOnline.openLobby(name) }
                 "reflex" -> hostInRoom(SyncKind.REFLEX) { reflexOnline.openLobby(name) }
                 "emoji" -> hostInRoom(SyncKind.EMOJI) { emojiOnline.openLobby(name) }
@@ -1091,6 +1101,8 @@ fun ScoreApp(
             onTicTacToeJoined = { navController.navigate("morpion") { popUpTo("home") } },
             connect4 = connect4Online,
             onConnect4Joined = { navController.navigate("connect4") { popUpTo("home") } },
+            petitsChevaux = petitsChevauxOnline,
+            onPetitsChevauxJoined = { navController.navigate("petitschevaux") { popUpTo("home") } },
             battleship = battleshipOnline,
             onBattleshipJoined = {
                 gameRepository.builtInGames().firstOrNull { it.id == BATTLESHIP_ID }?.let { battleshipViewModel.prepareOnline(it) }

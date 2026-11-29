@@ -15,7 +15,7 @@ internal data class PendingConnection(val id: String, val name: String, val digi
 internal enum class SyncRole { NONE, HOST, GUEST }
 
 /** Ce qui est partagé : la salle multijoueur sans jeu en cours ([ROOM]), la partie en cours d'un jeu de score, un Mastermind, un Morpion, un touché coulé, un jeu des allumettes, des Ronds, des dames, un Othello, un Pendu ou des échecs chacun sur son téléphone. */
-internal enum class SyncKind { ROOM, SCORE, MASTERMIND, MORPION, CONNECT4, BATTLESHIP, NIM, PFC, REFLEX, EMOJI, SIMON, GOMOKU, DOTS, DRAUGHTS, OTHELLO, HANGMAN, CHESS, CIRCLES, WEREWOLF }
+internal enum class SyncKind { ROOM, SCORE, MASTERMIND, MORPION, CONNECT4, BATTLESHIP, NIM, PFC, REFLEX, EMOJI, SIMON, GOMOKU, DOTS, DRAUGHTS, OTHELLO, HANGMAN, CHESS, CIRCLES, WEREWOLF, PETITS_CHEVAUX }
 
 /** Ce qui a mal tourné, pour l'expliquer à l'utilisateur. */
 internal enum class SyncProblem {
@@ -111,6 +111,9 @@ internal class SyncSession(private val transport: SyncTransport) : TransportList
 
     /** Le touché coulé chacun sur son téléphone, qui reçoit ses messages et les événements de connexion. */
     var battleship: BattleshipOnline? = null
+
+    /** Les petits chevaux chacun sur son téléphone, qui reçoivent leurs messages et les événements de connexion. */
+    var petitsChevaux: PetitsChevauxOnline? = null
 
     /** Le jeu des allumettes chacun sur son téléphone, qui reçoit ses messages et les événements de connexion. */
     var nim: NimOnline? = null
@@ -630,6 +633,7 @@ internal class SyncSession(private val transport: SyncTransport) : TransportList
         mastermind?.resetLocal()
         ticTacToe?.resetLocal()
         connect4?.resetLocal()
+        petitsChevaux?.resetLocal()
         battleship?.resetLocal()
         nim?.resetLocal()
         reflex?.resetLocal()
@@ -754,6 +758,7 @@ internal class SyncSession(private val transport: SyncTransport) : TransportList
         mastermind?.onPeerConnected(id)
         ticTacToe?.onPeerConnected(id)
         connect4?.onPeerConnected(id)
+        petitsChevaux?.onPeerConnected(id)
         battleship?.onPeerConnected(id)
         nim?.onPeerConnected(id)
         reflex?.onPeerConnected(id)
@@ -805,6 +810,7 @@ internal class SyncSession(private val transport: SyncTransport) : TransportList
         mastermind?.onPeerDisconnected(id)
         ticTacToe?.onPeerDisconnected(id)
         connect4?.onPeerDisconnected(id)
+        petitsChevaux?.onPeerDisconnected(id)
         battleship?.onPeerDisconnected(id)
         nim?.onPeerDisconnected(id)
         reflex?.onPeerDisconnected(id)
@@ -850,6 +856,10 @@ internal class SyncSession(private val transport: SyncTransport) : TransportList
             is SyncMessage.C4 -> {
                 if (role == SyncRole.GUEST) kind = SyncKind.CONNECT4
                 connect4?.onMessage(id, message.c4)
+            }
+            is SyncMessage.Pc -> {
+                if (role == SyncRole.GUEST) kind = SyncKind.PETITS_CHEVAUX
+                petitsChevaux?.onMessage(id, message.pc)
             }
             is SyncMessage.Bs -> {
                 if (role == SyncRole.GUEST) kind = SyncKind.BATTLESHIP

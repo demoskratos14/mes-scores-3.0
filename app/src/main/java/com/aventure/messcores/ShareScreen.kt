@@ -424,6 +424,8 @@ internal fun SyncEffects(
     onTicTacToeJoined: () -> Unit,
     connect4: Connect4Online,
     onConnect4Joined: () -> Unit,
+    petitsChevaux: PetitsChevauxOnline,
+    onPetitsChevauxJoined: () -> Unit,
     battleship: BattleshipOnline,
     onBattleshipJoined: () -> Unit,
     nim: NimOnline,
@@ -474,6 +476,11 @@ internal fun SyncEffects(
         if (connect4.joined == 0 || connect4.isHost) return@LaunchedEffect
         val current = navController.currentDestination?.route
         if (current == "share" || current == "setup" || current == "room" || current == "shareConnect4") onConnect4Joined()
+    }
+    LaunchedEffect(petitsChevaux.joined) {
+        if (petitsChevaux.joined == 0 || petitsChevaux.isHost) return@LaunchedEffect
+        val current = navController.currentDestination?.route
+        if (current == "share" || current == "setup" || current == "room" || current == "sharePetitsChevaux") onPetitsChevauxJoined()
     }
     LaunchedEffect(battleship.joined) {
         if (battleship.joined == 0 || battleship.isHost) return@LaunchedEffect

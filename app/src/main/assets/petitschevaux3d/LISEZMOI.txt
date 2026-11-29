@@ -1,0 +1,26 @@
+Modèles 3D du jeu des petits chevaux, pour la 3D de l'appli (GlbParser / Renderer3D).
+
+Source : les fichiers STL du projet (Plateau-04-Body, petit_chevaux, Dé-points-02-Body, Podium_gagnant-Body), convertis et allégés.
+
+Format : glTF binaire (.glb), Y vers le haut, unité = le mètre, base posée à Y = 0. Les normales sont calculées.
+Le plateau et le dé portent leurs couleurs par sommet (COLOR_0) : donner à leur matière la couleur blanche (1, 1, 1),
+sinon elle teinte ces couleurs. Le pion et le podium sont d'un gris neutre, à colorer avec la matière du joueur.
+
+  plateau.glb   plateau complet de 300 x 300 mm, épaisseur 3 mm, 12 000 triangles (le coin du STL, tourné de 90° quatre fois).
+                Origine au centre du plateau, motif vers +Y. Vue de dessus (+X à droite, +Z vers le bas de l'écran) :
+                rouge en bas à gauche, bleu en bas à droite, vert en haut à droite, jaune en haut à gauche.
+  de.glb        dé de 15 mm, centré sur l'origine en X et Z, 1 200 triangles, corps blanc et trous noirs.
+  pion.glb      pion cheval de 22 mm de haut (base de 12 mm, pour tenir dans une case de 15 mm), 5 000 triangles,
+                museau vers +Z : pour viser une direction, ajouter 0 degré de lacet (déjà de face vers +Z).
+  podium.glb    plaque du gagnant de 18 x 18 x 1,2 mm, 20 triangles.
+
+Couleurs du plateau (écurie claire / cheval, bordure et escalier foncés) :
+  rouge  #FF8C8C / #BE2828      bleu  #96B4FF / #285AC8
+  vert   #96EBA0 / #1E963C      jaune #FFEB78 / #CDA50A
+  cases du chemin (ronds et case de départ) blanches #FFFFFF, points des escaliers noirs, reste du plateau marron clair #CDA573.
+  Chaque escalier a la couleur du joueur dont la case de départ est de son côté ; le carré central réunit les 4 couleurs.
+Pour les pions, la couleur foncée de chaque joueur va bien avec celle de son écurie.
+
+Règles et places des pions : voir PetitsChevaux.kt (règles, progression d'un pion : -1 écurie, 0 à 55 chemin, 56 à 61 escalier,
+62 centre) et PetitsChevauxBoard.kt (où poser chaque pion : PetitsChevauxBoard.position(couleur, progression, pion) rend x et z en
+mètres ; poser la base du pion à Y = PetitsChevauxBoard.PIECE_Y). Couleurs : 0 jaune, 1 vert, 2 bleu, 3 rouge.
