@@ -1,15 +1,16 @@
 package com.aventure.messcores
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -33,11 +35,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -228,9 +232,10 @@ private fun OnlinePetitsChevaux(online: PetitsChevauxOnline, onQuit: () -> Unit,
 // ---------- Le plateau et les commandes ----------
 
 /**
- * Le plateau en 3D, le dé et les boutons. [viewSeat] est la place dont le coin est tourné vers la caméra au départ (-1 : un
+ * Le plateau en 3D, le dé et les boutons. [viewSeat] est la place dont le bras est tourné vers la caméra au départ (-1 : un
  * seul téléphone, vue de côté) ; [myTurn] dit si ce téléphone peut lancer le dé ou jouer un pion ; [onNewGame] est null quand ce
- * téléphone ne peut pas relancer une partie.
+ * téléphone ne peut pas relancer une partie. Un lancer de dé (nouveau numéro d'événement) fait rouler le dé sur le plateau ; les
+ * pions ne se jouent qu'une fois le dé arrêté. Les textes sont blancs : ils sont posés sur le fond de l'appli.
  */
 @Composable
 private fun PcTable(
@@ -249,8 +254,31 @@ private fun PcTable(
     val colorNames = pcColorNames()
     val defaultYaw = if (viewSeat in 0 until game.seats) PetitsChevauxCamera.yawFor(game.colors[viewSeat]) else 0f
     var yaw by rememberSaveable(defaultYaw) { mutableFloatStateOf(defaultYaw) }
+    var zoom by rememberSaveable { mutableFloatStateOf(1f) }
 
-    val legal = if (myTurn) game.legalPawns() else emptyList()
+    // Le dé roule à chaque nouveau lancer, mais pas quand on arrive dans une partie ou que l'écran tourne (le numéro du dernier
+    // lancer montré est gardé).
+    val rollEvent = event.seq > 0 && event.outcome >= 0
+    var shownSeq by rememberSaveable { mutableIntStateOf(event.seq) }
+    var progress by remember { mutableFloatStateOf(1f) }
+    LaunchedEffect(event.seq) {
+        if (rollEvent && event.seq != shownSeq) {
+            progress = 0f
+            shownSeq = event.seq
+            val start = withFrameNanos { it }
+            while (progress < 1f) {
+                val now = withFrameNanos { it }
+                progress = ((now - start) / 1_000_000f / PetitsChevauxDice.DURATION_MS).coerceAtMost(1f)
+            }
+        } else {
+            shownSeq = event.seq
+        }
+    }
+    val pending = rollEvent && event.seq != shownSeq
+    val rollProgress = if (pending) 0f else progress
+    val rolling = rollProgress < 1f
+
+    val legal = if (myTurn && !rolling) game.legalPawns() else emptyList()
     // Les pions qu'on peut jouer se soulèvent et retombent (un rafraîchissement par demi-seconde, pas de calcul en continu).
     var blink by remember { mutableStateOf(false) }
     LaunchedEffect(legal.isNotEmpty()) {
@@ -260,7 +288,21 @@ private fun PcTable(
             blink = !blink
         }
     }
-    sceneHolder.update(game, if (blink) legal.toSet() else emptySet(), yaw)
+
+    // Le dé a la couleur du joueur qui le lance, puis celle du joueur dont c'est le tour ; au repos il montre le dernier dé.
+    val restValue = when {
+        game.dice != 0 -> game.dice
+        rollEvent && event.seat == game.turn -> event.value
+        else -> 1
+    }
+    val diceSeat = if (rolling) event.seat.coerceIn(0, game.seats - 1) else game.turn
+    val diceState = PetitsChevauxDiceState(
+        color = game.colors[diceSeat],
+        value = (if (rolling) event.value else restValue).coerceIn(1, 6),
+        seq = event.seq,
+        progress = if (rolling) rollProgress else 1f
+    )
+    sceneHolder.update(game, if (blink) legal.toSet() else emptySet(), yaw, zoom, diceState)
 
     val status = when {
         game.isOver -> stringResource(R.string.pc_winner, names.getOrElse(game.winner) { "" })
@@ -268,13 +310,13 @@ private fun PcTable(
         else -> stringResource(R.string.pc_turn, names.getOrElse(game.turn) { "" }, colorNames[game.colors[game.turn]])
     }
     val message = eventMessage(event, names)
-    val shownDice = if (game.dice != 0) game.dice else event.value
+    val face = if (rolling) "·" else restValue.toString()
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        PcTitle()
+        PcTitle(color = Color.White)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (seat in 0 until game.seats) {
                 Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
@@ -283,6 +325,7 @@ private fun PcTable(
                     Text(
                         text = names.getOrElse(seat) { "" },
                         style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White,
                         fontWeight = if (seat == game.turn && !game.isOver) FontWeight.Bold else FontWeight.Normal,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -290,9 +333,9 @@ private fun PcTable(
                 }
             }
         }
-        Text(text = status, style = MaterialTheme.typography.titleMedium)
+        Text(text = status, style = MaterialTheme.typography.titleMedium, color = Color.White)
         if (message.isNotEmpty()) {
-            Text(text = message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(text = message, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
         }
 
         if (sceneHolder.available) {
@@ -304,10 +347,14 @@ private fun PcTable(
                     .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .semantics { contentDescription = boardDescription }
-                    // Glisser tourne le plateau ; toucher un pion soulevé le joue.
+                    // Un doigt qui glisse tourne le plateau ; deux doigts qui s'écartent ou se rapprochent le zooment.
                     .pointerInput(Unit) {
-                        detectHorizontalDragGestures { _, dragAmount -> yaw -= dragAmount * 0.35f }
+                        detectTransformGestures { _, pan, gestureZoom, _ ->
+                            yaw -= pan.x * 0.35f
+                            zoom = (zoom * gestureZoom).coerceIn(PetitsChevauxCamera.MIN_ZOOM, PetitsChevauxCamera.MAX_ZOOM)
+                        }
                     }
+                    // Toucher un pion soulevé le joue.
                     .pointerInput(game, legal) {
                         detectTapGestures { tap ->
                             if (legal.isEmpty()) return@detectTapGestures
@@ -319,36 +366,28 @@ private fun PcTable(
             ) {
                 StaticScene3DView(
                     scene = sceneHolder.scene,
-                    version = Triple(game, yaw.roundToInt(), blink),
+                    version = listOf(game, yaw.roundToInt(), blink, (zoom * 100).roundToInt(), diceState),
                     modifier = Modifier.fillMaxSize(),
-                    renderScale = 0.75f
+                    renderScale = if (rolling) 0.5f else 0.75f
                 )
             }
         }
 
-        val diceDescription = stringResource(R.string.pc_dice_description, shownDice)
-        val face = if (shownDice > 0) shownDice.toString() else "·"
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White)
-                    .border(2.dp, Color(0xFF263238), RoundedCornerShape(12.dp))
-                    .semantics { contentDescription = diceDescription },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = face, style = MaterialTheme.typography.headlineMedium, color = Color.Black)
-            }
-            Button(onClick = onRoll, enabled = myTurn && game.canRoll, modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.pc_dice_description, face),
+                style = MaterialTheme.typography.titleLarge,
+                color = Color.White
+            )
+            Button(onClick = onRoll, enabled = myTurn && game.canRoll && !rolling, modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.pc_roll))
             }
         }
         if (legal.isNotEmpty()) {
-            Text(text = stringResource(R.string.pc_choose), style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(R.string.pc_choose), style = MaterialTheme.typography.bodyMedium, color = Color.White)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 legal.forEach { pawn ->
-                    OutlinedButton(onClick = { onMove(pawn) }, modifier = Modifier.weight(1f)) {
+                    PcOutlinedButton(onClick = { onMove(pawn) }, modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.pc_pawn, pawn + 1))
                     }
                 }
@@ -358,7 +397,8 @@ private fun PcTable(
             game.ranking.forEachIndexed { index, seat ->
                 Text(
                     text = stringResource(R.string.pc_rank, index + 1, names.getOrElse(seat) { "" }),
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.White
                 )
             }
             if (onNewGame != null) {
@@ -366,7 +406,7 @@ private fun PcTable(
             }
         }
         if (onQuit != null) {
-            OutlinedButton(onClick = onQuit, modifier = Modifier.fillMaxWidth()) {
+            PcOutlinedButton(onClick = onQuit, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.morpion_online_leave))
             }
         }
@@ -425,10 +465,23 @@ private fun PcCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun PcTitle() {
+private fun PcTitle(color: Color = Color.Unspecified) {
     Text(
         text = stringResource(R.string.game_petits_chevaux),
         style = MaterialTheme.typography.headlineSmall,
+        color = color,
         modifier = Modifier.semantics { heading() }
+    )
+}
+
+/** Un bouton à contour et texte blancs, pour les boutons posés directement sur le fond de l'appli. */
+@Composable
+private fun PcOutlinedButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier,
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+        border = BorderStroke(1.dp, Color.White),
+        content = content
     )
 }

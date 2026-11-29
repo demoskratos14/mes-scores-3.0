@@ -44,6 +44,10 @@ internal object PetitsChevauxCamera {
 
     private const val TARGET_Y = 0.004f
 
+    /** Limites du zoom (1 : la vue d'ensemble) : on rapproche la caméra jusqu'à [MAX_ZOOM] fois, on l'éloigne jusqu'à [MIN_ZOOM]. */
+    const val MIN_ZOOM = 0.6f
+    const val MAX_ZOOM = 2.5f
+
     /** Le lacet (degrés) qui met le bras de la couleur [color] (0 jaune à gauche, 1 vert en haut, 2 bleu à droite, 3 rouge en bas) face à la caméra. */
     fun yawFor(color: Int): Float = when (color) {
         0 -> -90f
@@ -52,9 +56,9 @@ internal object PetitsChevauxCamera {
         else -> 0f
     }
 
-    /** Place la caméra autour du plateau, tournée de [yaw] degrés. */
-    fun place(camera: Camera3D, yaw: Float) {
-        camera.orbit(0f, TARGET_Y, 0f, DISTANCE, yaw, PITCH)
+    /** Place la caméra autour du plateau, tournée de [yaw] degrés, plus ou moins près selon [zoom]. */
+    fun place(camera: Camera3D, yaw: Float, zoom: Float = 1f) {
+        camera.orbit(0f, TARGET_Y, 0f, DISTANCE / zoom.coerceIn(MIN_ZOOM, MAX_ZOOM), yaw, PITCH)
     }
 
     /**
@@ -119,6 +123,14 @@ internal class PetitsChevauxScene(assets: AssetManager) {
     // Indice : couleur * PAWNS + pion.
     private val pawns = ArrayList<Instance3D?>()
 
+    // Le dé (facultatif : sans lui, le jeu se joue quand même), avec une matière par couleur de joueur.
+    private val die: Instance3D?
+
+    private val dieMaterials = Array(COLORS) { color ->
+        val rgb = DIE_RGB[color]
+        Material3D(rgb[0], rgb[1], rgb[2], specular = 0.45f, shininess = 60f)
+    }
+
     /** Faux si un des modèles manque ou est illisible : l'écran n'affiche alors que ses boutons. */
     val available: Boolean
 
@@ -138,15 +150,23 @@ internal class PetitsChevauxScene(assets: AssetManager) {
                 }
             }
         }
+        val dieMesh = PetitsChevauxModels.mesh(assets, "de")
+        // Les couleurs du dé (corps blanc, points noirs) sont dans le modèle : sa matière ne fait que teinter le corps.
+        die = if (dieMesh == null) null else Instance3D(dieMesh, dieMaterials[0]).also { scene.instances.add(it) }
         available = board != null && pawn != null
     }
 
     /**
-     * Place la caméra (lacet [yaw]) et les pions d'après [game]. Les pions de [lifted] (numéros de pions du joueur dont c'est
-     * le tour) sont soulevés : ce sont ceux qu'on peut jouer.
+     * Place la caméra (lacet [yaw], [zoom]), les pions d'après [game] et le dé ([dice]). Les pions de [lifted] (numéros de pions
+     * du joueur dont c'est le tour) sont soulevés : ce sont ceux qu'on peut jouer.
      */
-    fun update(game: PetitsChevauxGame, lifted: Set<Int>, yaw: Float) {
-        PetitsChevauxCamera.place(scene.camera, yaw)
+    fun update(game: PetitsChevauxGame, lifted: Set<Int>, yaw: Float, zoom: Float, dice: PetitsChevauxDiceState) {
+        PetitsChevauxCamera.place(scene.camera, yaw, zoom)
+        die?.let {
+            it.material = dieMaterials[dice.color]
+            it.matrix = PetitsChevauxDice.pose(dice.color, dice.value, dice.seq, dice.progress)
+            it.visible = true
+        }
         val used = BooleanArray(COLORS)
         for (seat in 0 until game.seats) {
             val color = game.colors[seat]
@@ -190,6 +210,14 @@ internal class PetitsChevauxScene(assets: AssetManager) {
 
         /** Hauteur du milieu d'un pion au-dessus de sa base, pour savoir où le toucher (mètres). */
         const val PAWN_MIDDLE = 0.011f
+
+        // Les couleurs du corps du dé, plus claires que celles des pions pour que les points noirs ressortent : jaune, vert, bleu, rouge.
+        val DIE_RGB = arrayOf(
+            floatArrayOf(1.00f, 0.86f, 0.28f),
+            floatArrayOf(0.38f, 0.86f, 0.48f),
+            floatArrayOf(0.48f, 0.64f, 1.00f),
+            floatArrayOf(1.00f, 0.44f, 0.44f)
+        )
 
         // Les couleurs foncées des écuries : jaune, vert, bleu, rouge.
         val PAWN_RGB = arrayOf(

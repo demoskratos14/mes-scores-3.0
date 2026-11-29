@@ -1,5 +1,6 @@
 package com.aventure.messcores
 
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -70,6 +71,22 @@ class PetitsChevauxViewTest {
         assertEquals(2, PetitsChevauxCamera.nearest(points, 280f, 120f, 50f))
         assertEquals(-1, PetitsChevauxCamera.nearest(points, 200f, 300f, 50f))
         assertEquals(-1, PetitsChevauxCamera.nearest(emptyList(), 0f, 0f, 50f))
+    }
+
+    @Test
+    fun leZoomRapprocheOuEloigneLaCameraDansSesLimites() {
+        val normal = camera(0f)
+        val zoomed = Camera3D().also { PetitsChevauxCamera.place(it, 0f, 2f) }
+        val a = PetitsChevauxCamera.project(normal, 0.1f, 0.003f, 0f, width, height)!!
+        val b = PetitsChevauxCamera.project(zoomed, 0.1f, 0.003f, 0f, width, height)!!
+        assertTrue(abs(b[0] - width / 2) > abs(a[0] - width / 2) * 1.5f)
+        // Au-delà des limites, la caméra ne bouge plus.
+        val tooFar = Camera3D().also { PetitsChevauxCamera.place(it, 0f, 0.01f) }
+        val farLimit = Camera3D().also { PetitsChevauxCamera.place(it, 0f, PetitsChevauxCamera.MIN_ZOOM) }
+        assertEquals(farLimit.eyeY, tooFar.eyeY, 1e-5f)
+        val tooClose = Camera3D().also { PetitsChevauxCamera.place(it, 0f, 100f) }
+        val closeLimit = Camera3D().also { PetitsChevauxCamera.place(it, 0f, PetitsChevauxCamera.MAX_ZOOM) }
+        assertEquals(closeLimit.eyeY, tooClose.eyeY, 1e-5f)
     }
 
     @Test
