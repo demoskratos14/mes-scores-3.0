@@ -227,7 +227,9 @@ class MahjongTest {
     @Test
     fun tappingAnotherTileMovesTheChoiceAndTappingTwiceCancelsIt() {
         val kinds = (0 until 62).associateWith { 0 }.toMutableMap()
+        // Deux tuiles de la sorte 1 : chaque groupe doit rester en nombre pair, sinon la partie rangée à la main est refusée.
         kinds[7] = 1
+        kinds[8] = 1
         val game = crafted(MahjongLevel.EASY, kinds)
         assertEquals(MahjongGame.TAP_SELECTED, game.tap(0))
         assertEquals("sorte différente : le choix change", MahjongGame.TAP_SELECTED, game.tap(7))
