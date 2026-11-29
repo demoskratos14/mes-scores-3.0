@@ -70,6 +70,12 @@ private val BUILT_IN_RULES: Map<String, List<RulesSection>> = mapOf(
         RulesSection(R.string.rules_rami_3_title, R.string.rules_rami_3_body),
         RulesSection(R.string.rules_rami_4_title, R.string.rules_rami_4_body)
     ),
+    "builtin_nainjaune" to listOf(
+        RulesSection(R.string.rules_nainjaune_1_title, R.string.rules_nainjaune_1_body),
+        RulesSection(R.string.rules_nainjaune_2_title, R.string.rules_nainjaune_2_body),
+        RulesSection(R.string.rules_nainjaune_3_title, R.string.rules_nainjaune_3_body),
+        RulesSection(R.string.rules_nainjaune_4_title, R.string.rules_nainjaune_4_body)
+    ),
     "builtin_uno" to listOf(
         RulesSection(R.string.rules_uno_1_title, R.string.rules_uno_1_body),
         RulesSection(R.string.rules_uno_2_title, R.string.rules_uno_2_body),

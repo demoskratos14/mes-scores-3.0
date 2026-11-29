@@ -3849,4 +3849,29 @@
     <string name="rules_petits_chevaux_3_body">Après avoir fait le tour du plateau, le pion monte les six cases de son escalier jusqu’au centre. Il faut arriver au centre au point juste : si le dé est trop grand, le pion ne bouge pas. Quand un joueur a rentré ses quatre pions, les autres continuent : le classement suit l’ordre d’arrivée.</string>
     <string name="rules_petits_chevaux_4_title">Dans l’appli</string>
     <string name="rules_petits_chevaux_4_body">Le plateau est en 3D : on le tourne en glissant le doigt. On lance le dé avec le bouton, puis on touche un pion soulevé (ou un bouton « Pion n ») pour le jouer. On joue de deux à quatre sur un seul téléphone en se le passant, ou chacun sur le sien dans la salle multijoueur.</string>
+
+    <!-- Nain Jaune -->
+    <string name="game_nainjaune">Nain Jaune</string>
+    <string name="nj_board_description">Plateau du Nain Jaune : 10 de carreau (1 jeton), valet de trèfle (2), dame de pique (3), roi de cœur (4) et 7 de carreau, le nain jaune (5)</string>
+    <string name="nj_pots_title">Plateau : jetons sur chaque case</string>
+    <string name="nj_pot_line">%1$s — mise de %2$d par joueur</string>
+    <string name="nj_pot_empty">Case vide</string>
+    <string name="nj_pot_total">Total : %1$d</string>
+    <string name="nj_winner_title">Qui a posé toutes ses cartes en premier ?</string>
+    <string name="nj_cards_left_title">Cartes restées en main</string>
+    <string name="nj_nain_title">Qui est resté avec le 7 de carreau ? (paie double)</string>
+    <string name="nj_minus">−</string>
+    <string name="nj_plus">+</string>
+    <string name="nj_settle">Inscrire la donne</string>
+    <string name="nj_result_title">Gains de la donne %1$d</string>
+    <string name="nj_result_line">%1$s : %2$+d jetons</string>
+    <string name="nj_next_round">Donne suivante</string>
+    <string name="rules_nainjaune_1_title">But du jeu</string>
+    <string name="rules_nainjaune_1_body">Se débarrasser le premier de toutes ses cartes et ramasser un maximum de jetons : ceux des cases du plateau dont on pose la carte, et ceux que paient les autres joueurs pour leurs cartes restées en main.</string>
+    <string name="rules_nainjaune_2_title">Les jetons et le plateau</string>
+    <string name="rules_nainjaune_2_body">• Quatre sortes de jetons : unités (1), quintets (5), dixaines (10) et souverains (20, le nain jaune).\n• Le plateau a cinq cases : 10 de carreau (1 jeton), valet de trèfle (2), dame de pique (3), roi de cœur (4) et 7 de carreau, le nain jaune (5).\n• À chaque donne, chaque joueur mise sur chaque case la valeur de la case, soit 15 jetons en tout. Les jetons d\'une case que personne n\'a ramassée restent pour la donne suivante.</string>
+    <string name="rules_nainjaune_3_title">Fin de donne</string>
+    <string name="rules_nainjaune_3_body">• Quand on pose une des cinq cartes du plateau, on ramasse les jetons de sa case.\n• Celui qui pose sa dernière carte gagne la donne : chaque autre joueur lui paie un jeton par carte restée dans sa main.\n• Variante courante : celui qui garde le 7 de carreau en main paie le double pour cette carte.</string>
+    <string name="rules_nainjaune_4_title">Dans l\'appli</string>
+    <string name="rules_nainjaune_4_body">L\'appli tient le plateau et les jetons : elle fait miser chaque donne, on indique qui a posé chaque carte du plateau, le gagnant, les cartes restées en main et le porteur du 7 de carreau. Les gains (ou pertes) de jetons de la donne sont inscrits au tableau des scores. L\'appli ne distribue pas les cartes.</string>
 </resources>

@@ -71,6 +71,15 @@ internal fun cardGames(context: Context): List<GameRules> = listOf(
         endCondition = EndCondition(type = EndConditionType.SCORE_THRESHOLD, scoreThreshold = 500, stopImmediately = false)
     ),
     GameRules(
+        id = NAIN_JAUNE_ID,
+        name = context.getString(R.string.game_nainjaune),
+        minPlayers = 3,
+        maxPlayers = 8,
+        lowestWins = false,
+        allowNegativeScores = true,
+        scoreMode = ScoreMode.TABLE
+    ),
+    GameRules(
         id = "builtin_coinche",
         name = context.getString(R.string.game_coinche),
         minPlayers = 2,

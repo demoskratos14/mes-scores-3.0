@@ -18,7 +18,7 @@ private val CARD_GAMES = setOf(
     "builtin_tarot", "builtin_belote", "builtin_rami", "builtin_coinche", "builtin_president",
     "builtin_coeurs", "builtin_pique", "builtin_gin", "builtin_huit", "builtin_cribbage",
     "builtin_manille", "builtin_scopa", "builtin_yaniv", "builtin_barbu", "builtin_ohhell", "builtin_sueca",
-    "builtin_poker", "builtin_bridge", "builtin_skat"
+    "builtin_poker", "builtin_bridge", "builtin_skat", "builtin_nainjaune"
 )
 
 private val DICE_GAMES = setOf(
@@ -45,7 +45,7 @@ private val SPECIAL_GAMES = setOf(
 fun GameRules.isPlayableGame(): Boolean =
     id == MASTERMIND_ID || id == MORPION_ID || id == CONNECT4_ID || id == PETITS_CHEVAUX_ID || id == BATTLESHIP_ID || id == NIM_ID || id == PFC_ID || id == REFLEX_ID || id == EMOJI_ID || id == CIRCLES_ID || id == SIMON_ID || id == RHYTHM_ID || id == TETRIS_ID || id == BREAKOUT_ID || id == ASTEROIDS_ID || id == INVADERS_ID || id == FISHCHASE_ID || id == SHMUP_ID || id == XONIX_ID || id == TOWER_DEFENSE_ID || id == SNAKE_ID || id == BUBBLE_ID || id == MARBLE_ID || id == MINESWEEPER_ID || id == MAHJONG_ID || id == SUDOKU_ID || id == PANCAKE_ID || id == DRIVE_ID || id == DRINK_ID || id == FISH_ID || id == ACCOUNTING_ID || id == CASHIER_ID || id == FRESH_ID || id == SHELF_ID || id == BUTCHER_ID || id == BAKERY_ID || id == RUNNER_ID ||
         id == GOMOKU_ID || id == DOTS_ID || id == DRAUGHTS_ID || id == OTHELLO_ID || id == HANGMAN_ID || id == CHESS_ID ||
-        id == HUIT_ID || id == UNO_ID || id == HEARTS_ID || id == TAROT_ID || id == OH_HELL_ID || id == BARBU_ID || id == YANIV_ID || id == RAMI_ID || id == PRESIDENT_ID || id == FLIP7_ID || id == SKYJO_ACTION_ID || id == DOMINOS_ID || id == TRIO_ID || id == WEREWOLF_ID || (DiceSetups.forGame(id) != null && !hasDiceOnSheet())
+        id == HUIT_ID || id == UNO_ID || id == HEARTS_ID || id == TAROT_ID || id == OH_HELL_ID || id == BARBU_ID || id == YANIV_ID || id == RAMI_ID || id == NAIN_JAUNE_ID || id == PRESIDENT_ID || id == FLIP7_ID || id == SKYJO_ACTION_ID || id == DOMINOS_ID || id == TRIO_ID || id == WEREWOLF_ID || (DiceSetups.forGame(id) != null && !hasDiceOnSheet())
 
 /**
  * Vrai si le jeu peut se jouer seul (accueil « Jeux solo ») : Tetris, Snake, Casse-briques… mais aussi les Ronds et Simon,
@@ -64,7 +64,7 @@ fun GameRules.hasScoreSheet(): Boolean =
 // Jeux jouables qui ne se partagent pas (encore) entre plusieurs téléphones : les jeux d'adresse ou d'arcade qui se jouent seul.
 // Le Huit américain (voir [HuitOnline]), Cœurs, le Barbu (voir [BarbuOnline]), Oh Hell (voir [OhHellOnline]), le Président, Yaniv, le Rami (voir [RamiOnline]), Flip 7, le Domino (voir [DominoOnline]), le Trio (voir [TrioOnline]), le Uno (voir [UnoOnline]) et Skyjo Action (voir [SkyjoActionOnline]) se jouent chacun sur son téléphone : chaque invité ne reçoit que sa main.
 // Le Mastermind, le Morpion, Simon, les Ronds (voir [CirclesOnline]), le Duel de réflexes, le Gomoku, la Pipopipette, le jeu des allumettes, les dames, l'Othello, le Pendu et les échecs ont leur table en ligne, et les jeux de dés se partagent comme leur feuille de scores (dés compris).
-private val SINGLE_PHONE_GAMES = setOf(RHYTHM_ID, TETRIS_ID, BREAKOUT_ID, ASTEROIDS_ID, INVADERS_ID, FISHCHASE_ID, SHMUP_ID, XONIX_ID, TOWER_DEFENSE_ID, SNAKE_ID, BUBBLE_ID, MARBLE_ID, MINESWEEPER_ID, MAHJONG_ID, SUDOKU_ID, PANCAKE_ID, DRIVE_ID, DRINK_ID, FISH_ID, ACCOUNTING_ID, CASHIER_ID, FRESH_ID, SHELF_ID, BUTCHER_ID, BAKERY_ID, RUNNER_ID)
+private val SINGLE_PHONE_GAMES = setOf(NAIN_JAUNE_ID, RHYTHM_ID, TETRIS_ID, BREAKOUT_ID, ASTEROIDS_ID, INVADERS_ID, FISHCHASE_ID, SHMUP_ID, XONIX_ID, TOWER_DEFENSE_ID, SNAKE_ID, BUBBLE_ID, MARBLE_ID, MINESWEEPER_ID, MAHJONG_ID, SUDOKU_ID, PANCAKE_ID, DRIVE_ID, DRINK_ID, FISH_ID, ACCOUNTING_ID, CASHIER_ID, FRESH_ID, SHELF_ID, BUTCHER_ID, BAKERY_ID, RUNNER_ID)
 
 /** Vrai si le jeu jouable peut se jouer en connectant plusieurs téléphones (deux téléphones dessinés dans la liste). */
 fun GameRules.isMultiPhone(): Boolean = isPlayableGame() && id !in SINGLE_PHONE_GAMES

@@ -3791,4 +3791,29 @@
     <string name="rules_petits_chevaux_3_body">After going around the board, the pawn climbs the six squares of its stairs to the centre. It must reach the centre exactly: if the die is too high, the pawn does not move. When a player has brought all four pawns home, the others carry on: the ranking follows the order of arrival.</string>
     <string name="rules_petits_chevaux_4_title">In the app</string>
     <string name="rules_petits_chevaux_4_body">The board is in 3D: drag a finger to rotate it. Roll the die with the button, then tap a raised pawn (or a “Pawn n” button) to play it. Two to four players can share one phone by passing it around, or each play on their own in the multiplayer room.</string>
+
+    <!-- Nain Jaune -->
+    <string name="game_nainjaune">Yellow Dwarf (Nain Jaune)</string>
+    <string name="nj_board_description">Nain Jaune board: ten of diamonds (1 chip), jack of clubs (2), queen of spades (3), king of hearts (4) and seven of diamonds, the yellow dwarf (5)</string>
+    <string name="nj_pots_title">Board: chips on each space</string>
+    <string name="nj_pot_line">%1$s — ante of %2$d per player</string>
+    <string name="nj_pot_empty">Empty space</string>
+    <string name="nj_pot_total">Total: %1$d</string>
+    <string name="nj_winner_title">Who played all their cards first?</string>
+    <string name="nj_cards_left_title">Cards left in hand</string>
+    <string name="nj_nain_title">Who is stuck with the seven of diamonds? (pays double)</string>
+    <string name="nj_minus">−</string>
+    <string name="nj_plus">+</string>
+    <string name="nj_settle">Record the deal</string>
+    <string name="nj_result_title">Winnings for deal %1$d</string>
+    <string name="nj_result_line">%1$s: %2$+d chips</string>
+    <string name="nj_next_round">Next deal</string>
+    <string name="rules_nainjaune_1_title">Goal</string>
+    <string name="rules_nainjaune_1_body">Be the first to get rid of all your cards and collect as many chips as possible: those on the board spaces whose card you play, and those the other players pay for the cards left in their hands.</string>
+    <string name="rules_nainjaune_2_title">Chips and board</string>
+    <string name="rules_nainjaune_2_body">• Four kinds of chips: units (1), fives (5), tens (10) and sovereigns (20, the yellow dwarf).\n• The board has five spaces: ten of diamonds (1 chip), jack of clubs (2), queen of spades (3), king of hearts (4) and seven of diamonds, the yellow dwarf (5).\n• Each deal, every player antes the value of each space, 15 chips in all. Chips on a space nobody collected stay for the next deal.</string>
+    <string name="rules_nainjaune_3_title">End of a deal</string>
+    <string name="rules_nainjaune_3_body">• When you play one of the five board cards, you collect the chips on its space.\n• Whoever plays their last card wins the deal: every other player pays them one chip per card left in their hand.\n• Common variant: whoever is left holding the seven of diamonds pays double for that card.</string>
+    <string name="rules_nainjaune_4_title">In the app</string>
+    <string name="rules_nainjaune_4_body">The app keeps the board and the chips: it collects the ante each deal, and you tell it who played each board card, who won, the cards left in hand and who holds the seven of diamonds. The chips won or lost in the deal are written to the score table. The app does not deal the cards.</string>
 </resources>

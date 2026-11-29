@@ -3824,4 +3824,29 @@
     <string name="rules_petits_chevaux_3_body">Depois de dar a volta ao tabuleiro, o peão sobe as seis casas da sua escada até ao centro. É preciso chegar ao centro com o número exato: se o dado for demasiado alto, o peão não se mexe. Quando um jogador mete os quatro peões em casa, os outros continuam: a classificação segue a ordem de chegada.</string>
     <string name="rules_petits_chevaux_4_title">Na aplicação</string>
     <string name="rules_petits_chevaux_4_body">O tabuleiro é em 3D: roda-se deslizando o dedo. Lança-se o dado com o botão e toca-se num peão levantado (ou num botão «Peão n») para o jogar. Dois a quatro jogadores podem jogar num só telemóvel, passando-o de mão em mão, ou cada um no seu na sala multijogador.</string>
+
+    <!-- Nain Jaune -->
+    <string name="game_nainjaune">Nain Jaune (Anão Amarelo)</string>
+    <string name="nj_board_description">Tabuleiro do Nain Jaune: dez de ouros (1 ficha), valete de paus (2), dama de espadas (3), rei de copas (4) e sete de ouros, o anão amarelo (5)</string>
+    <string name="nj_pots_title">Tabuleiro: fichas em cada casa</string>
+    <string name="nj_pot_line">%1$s — aposta de %2$d por jogador</string>
+    <string name="nj_pot_empty">Casa vazia</string>
+    <string name="nj_pot_total">Total: %1$d</string>
+    <string name="nj_winner_title">Quem jogou todas as cartas primeiro?</string>
+    <string name="nj_cards_left_title">Cartas que sobraram na mão</string>
+    <string name="nj_nain_title">Quem ficou com o sete de ouros? (paga o dobro)</string>
+    <string name="nj_minus">−</string>
+    <string name="nj_plus">+</string>
+    <string name="nj_settle">Registar a mão</string>
+    <string name="nj_result_title">Ganhos da mão %1$d</string>
+    <string name="nj_result_line">%1$s: %2$+d fichas</string>
+    <string name="nj_next_round">Mão seguinte</string>
+    <string name="rules_nainjaune_1_title">Objetivo</string>
+    <string name="rules_nainjaune_1_body">Ser o primeiro a livrar-se de todas as cartas e juntar o máximo de fichas: as das casas do tabuleiro cuja carta se joga e as que os outros pagam pelas cartas que lhes sobram na mão.</string>
+    <string name="rules_nainjaune_2_title">As fichas e o tabuleiro</string>
+    <string name="rules_nainjaune_2_body">• Quatro tipos de fichas: unidades (1), de cinco (5), de dez (10) e soberanos (20, o anão amarelo).\n• O tabuleiro tem cinco casas: dez de ouros (1 ficha), valete de paus (2), dama de espadas (3), rei de copas (4) e sete de ouros, o anão amarelo (5).\n• A cada mão, cada jogador aposta em cada casa o valor dela, 15 fichas no total. As fichas de uma casa que ninguém recolheu ficam para a mão seguinte.</string>
+    <string name="rules_nainjaune_3_title">Fim da mão</string>
+    <string name="rules_nainjaune_3_body">• Ao jogar uma das cinco cartas do tabuleiro, recolhem-se as fichas da sua casa.\n• Quem joga a última carta ganha a mão: cada outro jogador paga-lhe uma ficha por carta que tenha na mão.\n• Variante comum: quem fica com o sete de ouros na mão paga o dobro por essa carta.</string>
+    <string name="rules_nainjaune_4_title">Na app</string>
+    <string name="rules_nainjaune_4_body">A app guarda o tabuleiro e as fichas: cobra a aposta de cada mão e indica-se quem jogou cada carta do tabuleiro, quem ganhou, as cartas que sobraram na mão e quem tem o sete de ouros. As fichas ganhas ou perdidas na mão são registadas na tabela de pontuações. A app não distribui as cartas.</string>
 </resources>

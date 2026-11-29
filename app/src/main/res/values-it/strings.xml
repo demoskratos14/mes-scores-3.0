@@ -3834,4 +3834,29 @@
     <string name="rules_petits_chevaux_3_body">Dopo aver fatto il giro del tabellone, la pedina sale le sei caselle della sua scala fino al centro. Bisogna arrivare al centro con il punteggio esatto: se il dado è troppo alto, la pedina non si muove. Quando un giocatore ha portato a casa le quattro pedine, gli altri continuano: la classifica segue l’ordine di arrivo.</string>
     <string name="rules_petits_chevaux_4_title">Nell’app</string>
     <string name="rules_petits_chevaux_4_body">Il tabellone è in 3D: si ruota trascinando il dito. Si lancia il dado con il pulsante, poi si tocca una pedina sollevata (o un pulsante «Pedina n») per giocarla. Da due a quattro giocatori possono usare un solo telefono passandoselo, oppure giocare ognuno sul proprio nella sala multigiocatore.</string>
+
+    <!-- Nain Jaune -->
+    <string name="game_nainjaune">Nain Jaune (Nano Giallo)</string>
+    <string name="nj_board_description">Tabellone del Nain Jaune: dieci di quadri (1 gettone), fante di fiori (2), donna di picche (3), re di cuori (4) e sette di quadri, il nano giallo (5)</string>
+    <string name="nj_pots_title">Tabellone: gettoni su ogni casella</string>
+    <string name="nj_pot_line">%1$s — puntata di %2$d per giocatore</string>
+    <string name="nj_pot_empty">Casella vuota</string>
+    <string name="nj_pot_total">Totale: %1$d</string>
+    <string name="nj_winner_title">Chi ha giocato tutte le carte per primo?</string>
+    <string name="nj_cards_left_title">Carte rimaste in mano</string>
+    <string name="nj_nain_title">Chi è rimasto con il sette di quadri? (paga il doppio)</string>
+    <string name="nj_minus">−</string>
+    <string name="nj_plus">+</string>
+    <string name="nj_settle">Registra la mano</string>
+    <string name="nj_result_title">Vincite della mano %1$d</string>
+    <string name="nj_result_line">%1$s: %2$+d gettoni</string>
+    <string name="nj_next_round">Mano successiva</string>
+    <string name="rules_nainjaune_1_title">Obiettivo</string>
+    <string name="rules_nainjaune_1_body">Essere il primo a liberarsi di tutte le carte e raccogliere più gettoni possibile: quelli delle caselle del tabellone di cui si gioca la carta e quelli che gli altri pagano per le carte rimaste in mano.</string>
+    <string name="rules_nainjaune_2_title">I gettoni e il tabellone</string>
+    <string name="rules_nainjaune_2_body">• Quattro tipi di gettoni: unità (1), da cinque (5), da dieci (10) e sovrani (20, il nano giallo).\n• Il tabellone ha cinque caselle: dieci di quadri (1 gettone), fante di fiori (2), donna di picche (3), re di cuori (4) e sette di quadri, il nano giallo (5).\n• A ogni mano ogni giocatore punta su ogni casella il suo valore, 15 gettoni in tutto. I gettoni di una casella che nessuno ha raccolto restano per la mano successiva.</string>
+    <string name="rules_nainjaune_3_title">Fine della mano</string>
+    <string name="rules_nainjaune_3_body">• Giocando una delle cinque carte del tabellone si raccolgono i gettoni della sua casella.\n• Chi gioca l\'ultima carta vince la mano: ogni altro giocatore gli paga un gettone per ogni carta rimasta in mano.\n• Variante comune: chi resta con il sette di quadri in mano paga il doppio per quella carta.</string>
+    <string name="rules_nainjaune_4_title">Nell\'app</string>
+    <string name="rules_nainjaune_4_body">L\'app tiene il tabellone e i gettoni: riscuote la puntata a ogni mano e si indica chi ha giocato ogni carta del tabellone, chi ha vinto, le carte rimaste in mano e chi ha il sette di quadri. I gettoni vinti o persi nella mano sono scritti nella tabella dei punteggi. L\'app non distribuisce le carte.</string>
 </resources>

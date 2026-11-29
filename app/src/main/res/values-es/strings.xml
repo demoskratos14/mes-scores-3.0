@@ -3824,4 +3824,29 @@
     <string name="rules_petits_chevaux_3_body">Tras dar la vuelta al tablero, la ficha sube las seis casillas de su escalera hasta el centro. Hay que llegar al centro con el número exacto: si el dado es demasiado grande, la ficha no se mueve. Cuando un jugador ha metido sus cuatro fichas, los demás continúan: la clasificación sigue el orden de llegada.</string>
     <string name="rules_petits_chevaux_4_title">En la aplicación</string>
     <string name="rules_petits_chevaux_4_body">El tablero es en 3D: se gira deslizando el dedo. Se lanza el dado con el botón y se toca una ficha elevada (o un botón «Ficha n») para jugarla. De dos a cuatro jugadores pueden jugar en un solo teléfono pasándoselo, o cada uno en el suyo en la sala multijugador.</string>
+
+    <!-- Nain Jaune -->
+    <string name="game_nainjaune">Nain Jaune (Enano Amarillo)</string>
+    <string name="nj_board_description">Tablero del Nain Jaune: diez de diamantes (1 ficha), jota de tréboles (2), reina de picas (3), rey de corazones (4) y siete de diamantes, el enano amarillo (5)</string>
+    <string name="nj_pots_title">Tablero: fichas en cada casilla</string>
+    <string name="nj_pot_line">%1$s — apuesta de %2$d por jugador</string>
+    <string name="nj_pot_empty">Casilla vacía</string>
+    <string name="nj_pot_total">Total: %1$d</string>
+    <string name="nj_winner_title">¿Quién jugó todas sus cartas primero?</string>
+    <string name="nj_cards_left_title">Cartas que quedan en la mano</string>
+    <string name="nj_nain_title">¿Quién se quedó con el siete de diamantes? (paga el doble)</string>
+    <string name="nj_minus">−</string>
+    <string name="nj_plus">+</string>
+    <string name="nj_settle">Anotar la mano</string>
+    <string name="nj_result_title">Ganancias de la mano %1$d</string>
+    <string name="nj_result_line">%1$s: %2$+d fichas</string>
+    <string name="nj_next_round">Mano siguiente</string>
+    <string name="rules_nainjaune_1_title">Objetivo</string>
+    <string name="rules_nainjaune_1_body">Ser el primero en deshacerse de todas sus cartas y reunir el máximo de fichas: las de las casillas del tablero cuya carta se juega y las que pagan los demás por las cartas que les quedan en la mano.</string>
+    <string name="rules_nainjaune_2_title">Las fichas y el tablero</string>
+    <string name="rules_nainjaune_2_body">• Cuatro tipos de fichas: unidades (1), de cinco (5), de diez (10) y soberanos (20, el enano amarillo).\n• El tablero tiene cinco casillas: diez de diamantes (1 ficha), jota de tréboles (2), reina de picas (3), rey de corazones (4) y siete de diamantes, el enano amarillo (5).\n• En cada mano, cada jugador apuesta en cada casilla su valor, 15 fichas en total. Las fichas de una casilla que nadie recogió se quedan para la mano siguiente.</string>
+    <string name="rules_nainjaune_3_title">Fin de la mano</string>
+    <string name="rules_nainjaune_3_body">• Al jugar una de las cinco cartas del tablero, se recogen las fichas de su casilla.\n• Quien juega su última carta gana la mano: cada otro jugador le paga una ficha por carta que le quede en la mano.\n• Variante habitual: quien se queda con el siete de diamantes en la mano paga el doble por esa carta.</string>
+    <string name="rules_nainjaune_4_title">En la app</string>
+    <string name="rules_nainjaune_4_body">La app lleva el tablero y las fichas: cobra la apuesta de cada mano y tú indicas quién jugó cada carta del tablero, quién ganó, las cartas que quedan en la mano y quién tiene el siete de diamantes. Las fichas ganadas o perdidas en la mano se anotan en la tabla de puntuaciones. La app no reparte las cartas.</string>
 </resources>
